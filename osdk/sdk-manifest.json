@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-com-mercury-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiComMercury",
+  "ontologySha256": "e6abd86035b15e64facd5a9d3b661d6a780c4c82f883b57aebb3a784e50c45d9",
+  "ontologyMetadataSha256": "533ca4e869f6af8cda76e4d4281ebc472ba7c69643451d21c97e6bf0f9d870d3",
+  "sdkTreeSha256": "1924f91991d14e87ce0388b04ca1f52d62885056320b7245b75aa056964b27db",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "98a379d18db6aaf49aa2aa709e6513d2b29a2dd7a6aaec71f16473e647f8803c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0d2adfbf4b6903591415516f60ee705d1d5c6bfd08059a661159371865d28c61"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7bbac1b877d97073fd418ec1b0c4d85f1451c8afdd25497e5258bb5d2413f9bf"
+    },
+    {
+      "path": "sdk/ontology/actions/completeMigrationStep.ts",
+      "sha256": "7f65aac72e68f42e3a6e711d509cad35a9536ba1abf32580c7fccb08b20bf129"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateBoundaryViolation.ts",
+      "sha256": "f90a76219b0eba0a5dc7d9dfb87e1024a471dce2853373fce25ed0b062d6d96d"
+    },
+    {
+      "path": "sdk/ontology/actions/publishIntegrationGuide.ts",
+      "sha256": "c935eac21c0680b4e9b61ae913159de6b2746387bb7d5e8c9ae27cbe4f65a058"
+    },
+    {
+      "path": "sdk/ontology/actions/resetSecretPolicyCount.ts",
+      "sha256": "c7a6f2dad1e9f785c2aa5c0dbc2b41e13febd301b06516b54a2269bb3f90a3e7"
+    },
+    {
+      "path": "sdk/ontology/actions/reviewMercuryContract.ts",
+      "sha256": "b07f7d0a2ed1fe58a65e593b1518600706963efc1b2427dd7b594157b57fd9c6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "989fe17a91dbbec5ba3579c0a50704b5ea9741b95abf47c16e71eda26e9ca13f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a0c57ac2d5988713b362e667e06bfe65ae0a89b3668e272068c22a18c082c613"
+    },
+    {
+      "path": "sdk/ontology/objects/IntegrationGuide.ts",
+      "sha256": "d526130cae31496f021f3e3902bed3d79660ff7b366ec8841f3e161ca4abec12"
+    },
+    {
+      "path": "sdk/ontology/objects/MercuryContract.ts",
+      "sha256": "cbdb113ac1c2a8b46028b7c26013f9829974a354e5fc7f2f49e1175cc8b41591"
+    },
+    {
+      "path": "sdk/ontology/objects/MigrationStep.ts",
+      "sha256": "c972538f670bc1d0fe2b5b8903d09c03a3c5153b7b9775ef139d82e32b1e08bd"
+    },
+    {
+      "path": "sdk/ontology/objects/SecretPolicy.ts",
+      "sha256": "bdfc6b05df7c5451520cffd851aa7d88063ef0dbdae34f5c7b73ded058071ebb"
+    },
+    {
+      "path": "sdk/ontology/objects/SecurityBoundary.ts",
+      "sha256": "3525199dfaf092f4173abc1196354e9046d4a3d1412b8f0d570f784662441360"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
