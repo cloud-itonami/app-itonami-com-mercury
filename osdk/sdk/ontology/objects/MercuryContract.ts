@@ -2,6 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SecurityBoundary } from './SecurityBoundary.js';
+import type { MigrationStep } from './MigrationStep.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +20,35 @@ import type {
 
 export namespace MercuryContract {
   export type PropertyKeys =
-    | 'boundaryScope'
+    | 'canonicalTargetId'
     | 'contractVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastReviewedAt'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewedAt'
+    | 'reviewStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingContracts: SecurityBoundary.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly referencingStep: $SingleLinkAccessor<MigrationStep>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly securityBoundaries: SecurityBoundary.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BoundaryScope'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly boundaryScope: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,33 @@ export namespace MercuryContract {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsApproved'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastReviewedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastReviewedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewedAt'
+     */
+    readonly reviewedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewStatus'
+     */
+    readonly reviewStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +157,7 @@ export interface MercuryContract extends $ObjectTypeDefinition {
     strictProps: MercuryContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MercuryContract';
-    description: 'A reverse-domain contract artifact governing Mercury-facing integration boundaries.';
+    description: 'A provider-neutral monetary-intermediation contract artifact bound to the Mercury adapter domain.';
     displayName: 'Mercury Contract';
     icon: {
       type: 'blueprint';
@@ -139,13 +166,16 @@ export interface MercuryContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingContracts: $ObjectMetadata.Link<SecurityBoundary, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      referencingStep: $ObjectMetadata.Link<MigrationStep, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      securityBoundaries: $ObjectMetadata.Link<SecurityBoundary, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +184,9 @@ export interface MercuryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BoundaryScope'
+       *   display name: 'CanonicalTargetId'
        */
-      boundaryScope: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +226,33 @@ export interface MercuryContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsApproved'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastReviewedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastReviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewedAt'
+       */
+      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewStatus'
+       */
+      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "complete-migration-step": {
       "apiName": "complete-migration-step",
-      "description": "Marks a migration step as completed and records the completion timestamp.",
+      "description": "Marks a migration step as completed, recording the completion timestamp and advancing the migration workflow.",
       "displayName": "Complete Migration Step",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -118,6 +127,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "stepDescription": {
           "dataType": {
             "type": "string"
@@ -160,7 +187,7 @@
     },
     "escalate-boundary-violation": {
       "apiName": "escalate-boundary-violation",
-      "description": "Increments the enforcement level and logs a violation event for the specified security boundary.",
+      "description": "Records and escalates a security boundary violation, incrementing the violation count and timestamp.",
       "displayName": "Escalate Boundary Violation",
       "operations": [
         {
@@ -178,146 +205,15 @@
           "required": true,
           "typeClasses": []
         },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "enforcementLevel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EnforcementLevel",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "forbiddenPatterns": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ForbiddenPatterns",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.escalate-boundary-violation",
-      "status": "ACTIVE"
-    },
-    "publish-integration-guide": {
-      "apiName": "publish-integration-guide",
-      "description": "Sets the publishedAt timestamp and activates the integration guide for downstream consumers.",
-      "displayName": "Publish Integration Guide",
-      "operations": [
-        {
-          "objectTypeApiName": "IntegrationGuide",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -407,189 +303,40 @@
             }
           }
         },
-        "guideTitle": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GuideTitle",
-          "required": true,
-          "typeClasses": []
-        },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "targetRepository": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetRepository",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "wordCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WordCount",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.publish-integration-guide",
-      "status": "ACTIVE"
-    },
-    "reset-secret-policy-count": {
-      "apiName": "reset-secret-policy-count",
-      "description": "Resets the violationCount to zero after a remediation cycle has been verified.",
-      "displayName": "Reset Secret Policy Violation Count",
-      "operations": [
-        {
-          "objectTypeApiName": "SecretPolicy",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "EgressPermitted",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastEscalatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastEscalatedAt",
           "required": true,
           "typeClasses": []
         },
-        "entityId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "EntityId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "executionMode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isEnforced": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsEnforced",
-          "required": true,
-          "typeClasses": []
-        },
-        "policyName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PolicyName",
-          "required": true,
-          "typeClasses": []
-        },
-        "prohibitedCategories": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProhibitedCategories",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -616,7 +363,395 @@
           },
           "description": "",
           "displayName": "ViolationCount",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.escalate-boundary-violation",
+      "status": "ACTIVE"
+    },
+    "publish-integration-guide": {
+      "apiName": "publish-integration-guide",
+      "description": "Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers.",
+      "displayName": "Publish Integration Guide",
+      "operations": [
+        {
+          "objectTypeApiName": "IntegrationGuide",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "guideVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GuideVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "isPublished": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPublished",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetAudience": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetAudience",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.publish-integration-guide",
+      "status": "ACTIVE"
+    },
+    "reset-secret-policy-count": {
+      "apiName": "reset-secret-policy-count",
+      "description": "Resets the violation count on a secret policy after remediation has been verified.",
+      "displayName": "Reset Secret Policy Count",
+      "operations": [
+        {
+          "objectTypeApiName": "SecretPolicy",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcementEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EnforcementEnabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lastResetAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastResetAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "violationCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ViolationCount",
+          "required": true,
           "typeClasses": []
         }
       },
@@ -625,7 +760,7 @@
     },
     "review-mercury-contract": {
       "apiName": "review-mercury-contract",
-      "description": "Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries.",
+      "description": "Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state.",
       "displayName": "Review Mercury Contract",
       "operations": [
         {
@@ -634,13 +769,13 @@
         }
       ],
       "parameters": {
-        "boundaryScope": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BoundaryScope",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "contractVersion": {
@@ -741,22 +876,49 @@
             }
           }
         },
-        "isActive": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsApproved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewStatus",
           "required": true,
           "typeClasses": []
         },
-        "lastReviewedAt": {
+        "reviewedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastReviewedAt",
-          "required": false,
+          "displayName": "ReviewedAt",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -784,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-com-mercury under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "IntegrationGuide": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -903,19 +1057,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "referencedGuides",
+          "apiName": "producingStep",
           "cardinality": "ONE",
-          "displayName": "referencedGuides",
+          "displayName": "producingStep",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SecurityBoundary.references-guide.IntegrationGuide",
-          "objectTypeApiName": "SecurityBoundary",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "trackingGuides",
-          "cardinality": "MANY",
-          "displayName": "trackingGuides",
-          "linkTypeRid": "ri.IntegrationGuide.tracks-migration.MigrationStep",
+          "linkTypeRid": "ri.MigrationStep.migration-step-produces-integration-guide.IntegrationGuide",
           "objectTypeApiName": "MigrationStep",
           "status": "ACTIVE"
         }
@@ -924,7 +1070,7 @@
         "aliases": [],
         "apiName": "IntegrationGuide",
         "datasources": [],
-        "description": "A secret-free integration guidance document for provider-neutral monetary-intermediation workflows.",
+        "description": "A secret-free integration guidance artifact published for downstream consumers of the Mercury adapter.",
         "displayName": "Integration Guide",
         "icon": {
           "color": "#2D72D2",
@@ -934,6 +1080,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IntegrationGuide.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.IntegrationGuide.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -994,12 +1164,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "guideTitle": {
+          "guideVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GuideTitle",
-            "rid": "ri.IntegrationGuide.guideTitle",
+            "displayName": "GuideVersion",
+            "rid": "ri.IntegrationGuide.guideVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPublished": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPublished",
+            "rid": "ri.IntegrationGuide.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IntegrationGuide.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1018,12 +1212,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetRepository": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetRepository",
-            "rid": "ri.IntegrationGuide.targetRepository",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IntegrationGuide.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetAudience": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetAudience",
+            "rid": "ri.IntegrationGuide.targetAudience",
             "status": {
               "type": "active"
             },
@@ -1053,18 +1259,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wordCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WordCount",
-            "rid": "ri.IntegrationGuide.wordCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.IntegrationGuide",
@@ -1076,7 +1270,7 @@
     "MercuryContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1085,11 +1279,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingContracts",
+          "apiName": "securityBoundaries",
           "cardinality": "MANY",
-          "displayName": "governingContracts",
-          "linkTypeRid": "ri.MercuryContract.governs-boundary.SecurityBoundary",
+          "displayName": "securityBoundaries",
+          "linkTypeRid": "ri.MercuryContract.mercury-contract-has-security-boundary.SecurityBoundary",
           "objectTypeApiName": "SecurityBoundary",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referencingStep",
+          "cardinality": "ONE",
+          "displayName": "referencingStep",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MigrationStep.migration-step-references-contract.MercuryContract",
+          "objectTypeApiName": "MigrationStep",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mercury-adapter-to-repository-anchor.MercuryContract",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mercury-adapter-to-canonical-parent.MercuryContract",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1097,7 +1318,7 @@
         "aliases": [],
         "apiName": "MercuryContract",
         "datasources": [],
-        "description": "A reverse-domain contract artifact governing Mercury-facing integration boundaries.",
+        "description": "A provider-neutral monetary-intermediation contract artifact bound to the Mercury adapter domain.",
         "displayName": "Mercury Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1107,12 +1328,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundaryScope": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BoundaryScope",
-            "rid": "ri.MercuryContract.boundaryScope",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MercuryContract.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1191,24 +1412,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MercuryContract.isActive",
+            "displayName": "IsApproved",
+            "rid": "ri.MercuryContract.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastReviewedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MercuryContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MercuryContract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewStatus",
+            "rid": "ri.MercuryContract.reviewStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastReviewedAt",
-            "rid": "ri.MercuryContract.lastReviewedAt",
+            "displayName": "ReviewedAt",
+            "rid": "ri.MercuryContract.reviewedAt",
             "status": {
               "type": "active"
             },
@@ -1249,7 +1506,7 @@
     "MigrationStep": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1258,11 +1515,18 @@
       },
       "linkTypes": [
         {
-          "apiName": "migrationSteps",
-          "cardinality": "ONE",
-          "displayName": "migrationSteps",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IntegrationGuide.tracks-migration.MigrationStep",
+          "apiName": "referencedContracts",
+          "cardinality": "MANY",
+          "displayName": "referencedContracts",
+          "linkTypeRid": "ri.MigrationStep.migration-step-references-contract.MercuryContract",
+          "objectTypeApiName": "MercuryContract",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "producedGuides",
+          "cardinality": "MANY",
+          "displayName": "producedGuides",
+          "linkTypeRid": "ri.MigrationStep.migration-step-produces-integration-guide.IntegrationGuide",
           "objectTypeApiName": "IntegrationGuide",
           "status": "ACTIVE"
         }
@@ -1271,7 +1535,7 @@
         "aliases": [],
         "apiName": "MigrationStep",
         "datasources": [],
-        "description": "A discrete step in the migration process from legacy Mercury integration to the reverse-domain adapter.",
+        "description": "A discrete, ordered step in the Mercury adapter migration workflow tracked via docs/migration.md.",
         "displayName": "Migration Step",
         "icon": {
           "color": "#2D72D2",
@@ -1281,6 +1545,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MigrationStep.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1365,6 +1641,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MigrationStep.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MigrationStep.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "stepDescription": {
             "dataType": {
               "type": "string"
@@ -1423,7 +1723,7 @@
     "SecretPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1432,11 +1732,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "enforcedPolicies",
+          "apiName": "enforcingBoundary",
           "cardinality": "ONE",
-          "displayName": "enforcedPolicies",
+          "displayName": "enforcingBoundary",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SecurityBoundary.enforces-policy.SecretPolicy",
+          "linkTypeRid": "ri.SecurityBoundary.security-boundary-enforces-secret-policy.SecretPolicy",
+          "objectTypeApiName": "SecurityBoundary",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "violatingBoundaries",
+          "cardinality": "MANY",
+          "displayName": "violatingBoundaries",
+          "linkTypeRid": "ri.SecretPolicy.secret-policy-violated-by-boundary.SecurityBoundary",
           "objectTypeApiName": "SecurityBoundary",
           "status": "ACTIVE"
         }
@@ -1445,7 +1753,7 @@
         "aliases": [],
         "apiName": "SecretPolicy",
         "datasources": [],
-        "description": "A policy defining which categories of secrets and credentials are prohibited from this repository.",
+        "description": "A policy artifact governing the prohibition of browser credentials, Stripe keys, Mercury credentials, account/routing numbers, statements, or identity documents in this repository.",
         "displayName": "Secret Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1455,6 +1763,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SecretPolicy.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1473,6 +1793,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SecretPolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcementEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EnforcementEnabled",
+            "rid": "ri.SecretPolicy.enforcementEnabled",
             "status": {
               "type": "active"
             },
@@ -1515,12 +1847,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnforced": {
+          "lastResetAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsEnforced",
-            "rid": "ri.SecretPolicy.isEnforced",
+            "displayName": "LastResetAt",
+            "rid": "ri.SecretPolicy.lastResetAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SecretPolicy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyDigest",
+            "rid": "ri.SecretPolicy.policyDigest",
             "status": {
               "type": "active"
             },
@@ -1539,12 +1895,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "prohibitedCategories": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProhibitedCategories",
-            "rid": "ri.SecretPolicy.prohibitedCategories",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SecretPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1597,7 +1953,7 @@
     "SecurityBoundary": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1606,27 +1962,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedBoundaries",
+          "apiName": "governingContract",
           "cardinality": "ONE",
-          "displayName": "governedBoundaries",
+          "displayName": "governingContract",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MercuryContract.governs-boundary.SecurityBoundary",
+          "linkTypeRid": "ri.MercuryContract.mercury-contract-has-security-boundary.SecurityBoundary",
           "objectTypeApiName": "MercuryContract",
           "status": "ACTIVE"
         },
         {
-          "apiName": "referencingBoundaries",
+          "apiName": "enforcedPolicies",
           "cardinality": "MANY",
-          "displayName": "referencingBoundaries",
-          "linkTypeRid": "ri.SecurityBoundary.references-guide.IntegrationGuide",
-          "objectTypeApiName": "IntegrationGuide",
+          "displayName": "enforcedPolicies",
+          "linkTypeRid": "ri.SecurityBoundary.security-boundary-enforces-secret-policy.SecretPolicy",
+          "objectTypeApiName": "SecretPolicy",
           "status": "ACTIVE"
         },
         {
-          "apiName": "enforcingBoundaries",
-          "cardinality": "MANY",
-          "displayName": "enforcingBoundaries",
-          "linkTypeRid": "ri.SecurityBoundary.enforces-policy.SecretPolicy",
+          "apiName": "violatedPolicy",
+          "cardinality": "ONE",
+          "displayName": "violatedPolicy",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SecretPolicy.secret-policy-violated-by-boundary.SecurityBoundary",
           "objectTypeApiName": "SecretPolicy",
           "status": "ACTIVE"
         }
@@ -1635,7 +1992,7 @@
         "aliases": [],
         "apiName": "SecurityBoundary",
         "datasources": [],
-        "description": "A defined security boundary that restricts secret and credential flow between repositories.",
+        "description": "A governed security boundary artifact enforcing egress and credential isolation within the Mercury adapter domain.",
         "displayName": "Security Boundary",
         "icon": {
           "color": "#2D72D2",
@@ -1651,6 +2008,18 @@
             },
             "displayName": "BoundaryName",
             "rid": "ri.SecurityBoundary.boundaryName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SecurityBoundary.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1681,18 +2050,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enforcementLevel": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EnforcementLevel",
-            "rid": "ri.SecurityBoundary.enforcementLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1717,24 +2074,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "forbiddenPatterns": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ForbiddenPatterns",
-            "rid": "ri.SecurityBoundary.forbiddenPatterns",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.SecurityBoundary.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.SecurityBoundary.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastEscalatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastEscalatedAt",
+            "rid": "ri.SecurityBoundary.lastEscalatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SecurityBoundary.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SecurityBoundary.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1764,6 +2157,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "violationCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ViolationCount",
+            "rid": "ri.SecurityBoundary.violationCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.SecurityBoundary",
@@ -1771,54 +2176,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mercuryAdapterGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "mercuryAdapterGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mercury-adapter-to-repository-anchor.MercuryContract",
+          "objectTypeApiName": "MercuryContract",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "mercuryAdapterDomainItems",
+          "cardinality": "MANY",
+          "displayName": "mercuryAdapterDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mercury-adapter-to-canonical-parent.MercuryContract",
+          "objectTypeApiName": "MercuryContract",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiComMercury",
-    "description": "Reverse-domain ontology for Mercury-facing monetary-intermediation contracts, security boundaries, and secret-free integration guidance.",
+    "description": "Reverse-domain ontology governing Mercury-facing contracts, security boundaries, migration steps, secret policies, and integration guides for the cloud-itonami Mercury adapter repository.",
     "displayName": "Mercury Adapter Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-com-mercury-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

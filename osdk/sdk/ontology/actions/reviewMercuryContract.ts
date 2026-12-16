@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace reviewMercuryContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    boundaryScope: {
-      displayName: 'BoundaryScope';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     contractVersion: {
@@ -53,17 +53,35 @@ export namespace reviewMercuryContract {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastReviewedAt: {
-      displayName: 'LastReviewedAt';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewedAt: {
+      displayName: 'ReviewedAt';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    reviewStatus: {
+      displayName: 'ReviewStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +98,10 @@ export namespace reviewMercuryContract {
   };
 
   /**
-   * Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries.
+   * Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state.
    */
   export interface Params {
-    readonly boundaryScope: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly contractVersion: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +115,15 @@ export namespace reviewMercuryContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastReviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace reviewMercuryContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries.
+     * Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: reviewMercuryContract.Params,
@@ -124,28 +148,31 @@ export namespace reviewMercuryContract {
 }
 
 /**
- * Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries.
+ * Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} boundaryScope
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} contractVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} reviewedAt
+ * @param {ActionParam.PrimitiveType<"string">} reviewStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface reviewMercuryContract extends ActionDefinition<reviewMercuryContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'reviewMercuryContract';
-    description: 'Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries.';
+    description: 'Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state.';
     displayName: 'Review Mercury Contract';
     modifiedEntities: {
       MercuryContract: {

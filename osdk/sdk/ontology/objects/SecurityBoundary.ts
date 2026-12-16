@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MercuryContract } from './MercuryContract.js';
-import type { IntegrationGuide } from './IntegrationGuide.js';
 import type { SecretPolicy } from './SecretPolicy.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,20 +19,24 @@ import type {
 export namespace SecurityBoundary {
   export type PropertyKeys =
     | 'boundaryName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementLevel'
     | 'entityId'
     | 'executionMode'
-    | 'forbiddenPatterns'
     | 'governanceStatus'
+    | 'isActive'
+    | 'lastEscalatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'violationCount';
 
   export interface Links {
-    readonly enforcingBoundaries: SecretPolicy.ObjectSet;
-    readonly governedBoundaries: $SingleLinkAccessor<MercuryContract>;
-    readonly referencingBoundaries: IntegrationGuide.ObjectSet;
+    readonly enforcedPolicies: SecretPolicy.ObjectSet;
+    readonly governingContract: $SingleLinkAccessor<MercuryContract>;
+    readonly violatedPolicy: $SingleLinkAccessor<SecretPolicy>;
   }
 
   export interface Props {
@@ -43,6 +46,12 @@ export namespace SecurityBoundary {
      *   display name: 'BoundaryName'
      */
     readonly boundaryName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +67,6 @@ export namespace SecurityBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementLevel'
-     */
-    readonly enforcementLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -76,15 +79,33 @@ export namespace SecurityBoundary {
     /**
      *   property status: active
      *
-     *   display name: 'ForbiddenPatterns'
-     */
-    readonly forbiddenPatterns: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastEscalatedAt'
+     */
+    readonly lastEscalatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +118,12 @@ export namespace SecurityBoundary {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ViolationCount'
+     */
+    readonly violationCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -127,7 +154,7 @@ export interface SecurityBoundary extends $ObjectTypeDefinition {
     strictProps: SecurityBoundary.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SecurityBoundary';
-    description: 'A defined security boundary that restricts secret and credential flow between repositories.';
+    description: 'A governed security boundary artifact enforcing egress and credential isolation within the Mercury adapter domain.';
     displayName: 'Security Boundary';
     icon: {
       type: 'blueprint';
@@ -136,15 +163,15 @@ export interface SecurityBoundary extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcingBoundaries: $ObjectMetadata.Link<SecretPolicy, true>;
-      governedBoundaries: $ObjectMetadata.Link<MercuryContract, false>;
-      referencingBoundaries: $ObjectMetadata.Link<IntegrationGuide, true>;
+      enforcedPolicies: $ObjectMetadata.Link<SecretPolicy, true>;
+      governingContract: $ObjectMetadata.Link<MercuryContract, false>;
+      violatedPolicy: $ObjectMetadata.Link<SecretPolicy, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -156,6 +183,12 @@ export interface SecurityBoundary extends $ObjectTypeDefinition {
        *   display name: 'BoundaryName'
        */
       boundaryName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -171,12 +204,6 @@ export interface SecurityBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementLevel'
-       */
-      enforcementLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -189,15 +216,33 @@ export interface SecurityBoundary extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ForbiddenPatterns'
-       */
-      forbiddenPatterns: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastEscalatedAt'
+       */
+      lastEscalatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,6 +255,12 @@ export interface SecurityBoundary extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ViolationCount'
+       */
+      violationCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.SecurityBoundary';
     status: 'ACTIVE';

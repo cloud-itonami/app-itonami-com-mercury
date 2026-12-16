@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishIntegrationGuide {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,22 +53,40 @@ export namespace publishIntegrationGuide {
       nullable: false;
       type: 'string';
     };
-    guideTitle: {
-      displayName: 'GuideTitle';
+    guideVersion: {
+      displayName: 'GuideVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isPublished: {
+      displayName: 'IsPublished';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    targetRepository: {
-      displayName: 'TargetRepository';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetAudience: {
+      displayName: 'TargetAudience';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,18 +101,16 @@ export namespace publishIntegrationGuide {
       nullable: false;
       type: 'string';
     };
-    wordCount: {
-      displayName: 'WordCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Sets the publishedAt timestamp and activates the integration guide for downstream consumers.
+   * Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +121,27 @@ export namespace publishIntegrationGuide {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly guideTitle: ActionParam.PrimitiveType<'string'>;
+    readonly guideVersion: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly targetRepository: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetAudience?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wordCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets the publishedAt timestamp and activates the integration guide for downstream consumers.
+     * Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishIntegrationGuide.Params,
@@ -124,28 +156,32 @@ export namespace publishIntegrationGuide {
 }
 
 /**
- * Sets the publishedAt timestamp and activates the integration guide for downstream consumers.
+ * Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} guideTitle
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} targetRepository
+ * @param {ActionParam.PrimitiveType<"string">} guideVersion
+ * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [targetAudience]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} wordCount
  */
 export interface publishIntegrationGuide extends ActionDefinition<publishIntegrationGuide.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishIntegrationGuide';
-    description: 'Sets the publishedAt timestamp and activates the integration guide for downstream consumers.';
+    description: 'Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers.';
     displayName: 'Publish Integration Guide';
     modifiedEntities: {
       IntegrationGuide: {

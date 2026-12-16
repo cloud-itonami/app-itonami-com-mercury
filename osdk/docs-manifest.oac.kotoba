@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-com-mercury
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.mercuryadapter.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-com-mercury")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 519)
+    (:md/sha256 "cd737f8f0541dd4b89f44830131084ddfd082800161ce6e34a7bdd662454d2af"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/migration.md")
+    (:md/role :doc)
+    (:md/bytes 1559)
+    (:md/sha256 "46c7a5fea3ceceac8f6c5c36ca51bd6ff00aba664f52a73627ab94edf59f7e4e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/security.md")
+    (:md/role :doc)
+    (:md/bytes 502)
+    (:md/sha256 "c112193e5286bb59a1fa03b3fad950633ce1105e3f9daba2704f907517e12582"))
+
+)

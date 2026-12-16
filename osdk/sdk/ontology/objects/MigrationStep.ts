@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { MercuryContract } from './MercuryContract.js';
 import type { IntegrationGuide } from './IntegrationGuide.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,6 +18,7 @@ import type {
 
 export namespace MigrationStep {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,16 +26,25 @@ export namespace MigrationStep {
     | 'executionMode'
     | 'governanceStatus'
     | 'isCompleted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stepDescription'
     | 'stepOrder'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly migrationSteps: $SingleLinkAccessor<IntegrationGuide>;
+    readonly producedGuides: IntegrationGuide.ObjectSet;
+    readonly referencedContracts: MercuryContract.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +87,18 @@ export namespace MigrationStep {
      *   display name: 'IsCompleted'
      */
     readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface MigrationStep extends $ObjectTypeDefinition {
     strictProps: MigrationStep.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MigrationStep';
-    description: 'A discrete step in the migration process from legacy Mercury integration to the reverse-domain adapter.';
+    description: 'A discrete, ordered step in the Mercury adapter migration workflow tracked via docs/migration.md.';
     displayName: 'Migration Step';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface MigrationStep extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      migrationSteps: $ObjectMetadata.Link<IntegrationGuide, false>;
+      producedGuides: $ObjectMetadata.Link<IntegrationGuide, true>;
+      referencedContracts: $ObjectMetadata.Link<MercuryContract, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,6 +223,18 @@ export interface MigrationStep extends $ObjectTypeDefinition {
        *   display name: 'IsCompleted'
        */
       isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
