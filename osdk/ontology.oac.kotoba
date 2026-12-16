@@ -6,98 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-com-mercury")
   (:iri-base "https://itonami.cloud/ns/mercury-adapter#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :mercury-adapter/MercuryContract
     (:extends [:kotoba/Resource])
-    (:implements [:mercury-adapter/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :mercury-adapter/entityId)
-    (:required [:mercury-adapter/entityId :mercury-adapter/contractVersion :mercury-adapter/boundaryScope :mercury-adapter/isActive :mercury-adapter/lastReviewedAt])
-    (:invariant "A MercuryContract must always be linked to at least one active SecurityBoundary.")
-    (:meaning "Governs the lifecycle and security scope of Mercury-facing contract artifacts."))
+    (:required [:mercury-adapter/entityId :mercury-adapter/contractVersion :mercury-adapter/reviewStatus :mercury-adapter/reviewedAt :mercury-adapter/isApproved])
+    (:invariant "A MercuryContract must not transition to isApproved=true without a reviewedAt timestamp being set.")
+    (:meaning "Governs the lifecycle of Mercury-facing monetary-intermediation contracts within the adapter domain."))
 
   (class :mercury-adapter/SecurityBoundary
     (:extends [:kotoba/Resource])
-    (:implements [:mercury-adapter/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :mercury-adapter/entityId)
-    (:required [:mercury-adapter/entityId :mercury-adapter/boundaryName :mercury-adapter/enforcementLevel :mercury-adapter/forbiddenPatterns])
-    (:invariant "Every SecurityBoundary must enforce at least one SecretPolicy with isEnforced set to true.")
-    (:meaning "Ensures no secrets, credentials, account numbers, or identity documents exist in this repository."))
-
-  (class :mercury-adapter/IntegrationGuide
-    (:extends [:kotoba/Resource])
-    (:implements [:mercury-adapter/DomainGovernedArtifact])
-    (:primary-key :mercury-adapter/entityId)
-    (:required [:mercury-adapter/entityId :mercury-adapter/guideTitle :mercury-adapter/targetRepository :mercury-adapter/wordCount :mercury-adapter/publishedAt])
-    (:invariant "MigrationStep.stepOrder values must be unique and strictly increasing within any IntegrationGuide.")
-    (:meaning "Tracks and validates the ordered progression of migration steps."))
+    (:required [:mercury-adapter/entityId :mercury-adapter/boundaryName :mercury-adapter/violationCount :mercury-adapter/lastEscalatedAt :mercury-adapter/isActive])
+    (:invariant "A SecurityBoundary with egressPermitted=false must have isActive=true; inactive boundaries cannot enforce egress restrictions.")
+    (:meaning "Enforces egress and credential isolation boundaries preventing secret material from entering the repository."))
 
   (class :mercury-adapter/MigrationStep
     (:extends [:kotoba/Resource])
-    (:implements [:mercury-adapter/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :mercury-adapter/entityId)
     (:required [:mercury-adapter/entityId :mercury-adapter/stepOrder :mercury-adapter/stepDescription :mercury-adapter/isCompleted :mercury-adapter/completedAt])
-    (:invariant "No IntegrationGuide.targetRepository may reference a provider-specific repository directly.")
-    (:meaning "Maintains separation between provider-specific contracts and the reverse-domain adapter."))
+    (:invariant "A MigrationStep with isCompleted=true at stepOrder=N requires all steps with stepOrder < N to also have isCompleted=true.")
+    (:meaning "Ensures migration steps are executed in strict sequential order with no gaps or out-of-order completion."))
 
   (class :mercury-adapter/SecretPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:mercury-adapter/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :mercury-adapter/entityId)
-    (:required [:mercury-adapter/entityId :mercury-adapter/policyName :mercury-adapter/prohibitedCategories :mercury-adapter/isEnforced :mercury-adapter/violationCount])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A policy defining which categories of secrets and credentials are prohibited from this repository."))
+    (:required [:mercury-adapter/entityId :mercury-adapter/policyName :mercury-adapter/violationCount :mercury-adapter/enforcementEnabled :mercury-adapter/lastResetAt :mercury-adapter/policyDigest])
+    (:invariant "A SecretPolicy with enforcementEnabled=true must have violationCount=0; any violationCount > 0 requires enforcementEnabled to remain true un")
+    (:meaning "Guarantees that no browser credentials, Stripe keys, Mercury credentials, account/routing numbers, statements, or identity documents are pre"))
 
-  (relation :mercury-adapter/governsBoundary
+  (class :mercury-adapter/IntegrationGuide
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mercury-adapter/entityId)
+    (:required [:mercury-adapter/entityId :mercury-adapter/guideVersion :mercury-adapter/isPublished :mercury-adapter/publishedAt :mercury-adapter/targetAudience :mercury-adapter/contentDigest])
+    (:invariant "An IntegrationGuide with isPublished=true must have a non-null publishedAt timestamp; publishedAt must not exist when isPublished=false.")
+    (:meaning "Controls the publication lifecycle of secret-free integration guides for downstream consumers."))
+
+  (relation :mercury-adapter/mercuryContractHasSecurityBoundary
     (:from :mercury-adapter/MercuryContract)
     (:to :mercury-adapter/SecurityBoundary)
     (:foreign-key :mercury-adapter/entityId))
 
-  (relation :mercury-adapter/referencesGuide
-    (:from :mercury-adapter/SecurityBoundary)
-    (:to :mercury-adapter/IntegrationGuide)
-    (:foreign-key :mercury-adapter/entityId))
-
-  (relation :mercury-adapter/tracksMigration
-    (:from :mercury-adapter/IntegrationGuide)
-    (:to :mercury-adapter/MigrationStep)
-    (:foreign-key :mercury-adapter/entityId))
-
-  (relation :mercury-adapter/enforcesPolicy
+  (relation :mercury-adapter/securityBoundaryEnforcesSecretPolicy
     (:from :mercury-adapter/SecurityBoundary)
     (:to :mercury-adapter/SecretPolicy)
     (:foreign-key :mercury-adapter/entityId))
+
+  (relation :mercury-adapter/migrationStepReferencesContract
+    (:from :mercury-adapter/MigrationStep)
+    (:to :mercury-adapter/MercuryContract)
+    (:foreign-key :mercury-adapter/entityId))
+
+  (relation :mercury-adapter/migrationStepProducesIntegrationGuide
+    (:from :mercury-adapter/MigrationStep)
+    (:to :mercury-adapter/IntegrationGuide)
+    (:foreign-key :mercury-adapter/entityId))
+
+  (relation :mercury-adapter/secretPolicyViolatedByBoundary
+    (:from :mercury-adapter/SecretPolicy)
+    (:to :mercury-adapter/SecurityBoundary)
+    (:foreign-key :mercury-adapter/entityId))
+
+  (cross-relation :mercury-adapter/mercuryAdapterToRepositoryAnchor
+    (:from :mercury-adapter/MercuryContract)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :mercury-adapter/repositoryAnchorId))
+
+  (cross-relation :mercury-adapter/mercuryAdapterToCanonicalParent
+    (:from :mercury-adapter/MercuryContract)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :mercury-adapter/canonicalTargetId))
 
   (action :mercury-adapter/review-mercury-contract
     (:target :mercury-adapter/MercuryContract)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries."))
+    (:meaning "Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state."))
 
   (action :mercury-adapter/escalate-boundary-violation
     (:target :mercury-adapter/SecurityBoundary)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Increments the enforcement level and logs a violation event for the specified security boundary."))
-
-  (action :mercury-adapter/complete-migration-step
-    (:target :mercury-adapter/MigrationStep)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a migration step as completed and records the completion timestamp."))
-
-  (action :mercury-adapter/reset-secret-policy-count
-    (:target :mercury-adapter/SecretPolicy)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Resets the violationCount to zero after a remediation cycle has been verified."))
+    (:meaning "Records and escalates a security boundary violation, incrementing the violation count and timestamp."))
 
   (action :mercury-adapter/publish-integration-guide
     (:target :mercury-adapter/IntegrationGuide)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets the publishedAt timestamp and activates the integration guide for downstream consumers."))
+    (:meaning "Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers."))
+
+  (action :mercury-adapter/reset-secret-policy-count
+    (:target :mercury-adapter/SecretPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Resets the violation count on a secret policy after remediation has been verified."))
+
+  (action :mercury-adapter/complete-migration-step
+    (:target :mercury-adapter/MigrationStep)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a migration step as completed, recording the completion timestamp and advancing the migration workflow."))
 
 )

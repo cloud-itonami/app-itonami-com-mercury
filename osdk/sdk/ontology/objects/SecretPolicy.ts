@@ -17,23 +17,34 @@ import type {
 
 export namespace SecretPolicy {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'enforcementEnabled'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnforced'
+    | 'lastResetAt'
+    | 'ontologyVerificationState'
+    | 'policyDigest'
     | 'policyName'
-    | 'prohibitedCategories'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'violationCount';
 
   export interface Links {
-    readonly enforcedPolicies: $SingleLinkAccessor<SecurityBoundary>;
+    readonly enforcingBoundary: $SingleLinkAccessor<SecurityBoundary>;
+    readonly violatingBoundaries: SecurityBoundary.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +57,12 @@ export namespace SecretPolicy {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnforcementEnabled'
+     */
+    readonly enforcementEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +84,21 @@ export namespace SecretPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnforced'
+     *   display name: 'LastResetAt'
      */
-    readonly isEnforced: $PropType['boolean'] | undefined;
+    readonly lastResetAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyDigest'
+     */
+    readonly policyDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +108,9 @@ export namespace SecretPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'ProhibitedCategories'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly prohibitedCategories: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +159,7 @@ export interface SecretPolicy extends $ObjectTypeDefinition {
     strictProps: SecretPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SecretPolicy';
-    description: 'A policy defining which categories of secrets and credentials are prohibited from this repository.';
+    description: 'A policy artifact governing the prohibition of browser credentials, Stripe keys, Mercury credentials, account/routing numbers, statements, or identity documents in this repository.';
     displayName: 'Secret Policy';
     icon: {
       type: 'blueprint';
@@ -139,18 +168,25 @@ export interface SecretPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      enforcedPolicies: $ObjectMetadata.Link<SecurityBoundary, false>;
+      enforcingBoundary: $ObjectMetadata.Link<SecurityBoundary, false>;
+      violatingBoundaries: $ObjectMetadata.Link<SecurityBoundary, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +199,12 @@ export interface SecretPolicy extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnforcementEnabled'
+       */
+      enforcementEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +226,21 @@ export interface SecretPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnforced'
+       *   display name: 'LastResetAt'
        */
-      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastResetAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyDigest'
+       */
+      policyDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +250,9 @@ export interface SecretPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProhibitedCategories'
+       *   display name: 'RepositoryAnchorId'
        */
-      prohibitedCategories: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

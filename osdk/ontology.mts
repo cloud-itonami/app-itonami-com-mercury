@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-com-mercury under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,23 @@ export const objMercuryContract = defineObject({
   apiName: "MercuryContract",
   displayName: "Mercury Contract",
   pluralDisplayName: "Mercury Contracts",
-  description: "A reverse-domain contract artifact governing Mercury-facing integration boundaries.",
+  description: "A provider-neutral monetary-intermediation contract artifact bound to the Mercury adapter domain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     contractVersion: str(),
-    boundaryScope: str(),
-    isActive: bool(),
-    lastReviewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    reviewStatus: str(),
+    reviewedAt: ts(),
+    isApproved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,42 +154,23 @@ export const objSecurityBoundary = defineObject({
   apiName: "SecurityBoundary",
   displayName: "Security Boundary",
   pluralDisplayName: "Security Boundarys",
-  description: "A defined security boundary that restricts secret and credential flow between repositories.",
+  description: "A governed security boundary artifact enforcing egress and credential isolation within the Mercury adapter domain.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     boundaryName: str(),
-    enforcementLevel: str(),
-    forbiddenPatterns: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objIntegrationGuide = defineObject({
-  apiName: "IntegrationGuide",
-  displayName: "Integration Guide",
-  pluralDisplayName: "Integration Guides",
-  description: "A secret-free integration guidance document for provider-neutral monetary-intermediation workflows.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    guideTitle: str(),
-    targetRepository: str(),
-    wordCount: int(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    violationCount: int(),
+    lastEscalatedAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -152,7 +180,7 @@ export const objMigrationStep = defineObject({
   apiName: "MigrationStep",
   displayName: "Migration Step",
   pluralDisplayName: "Migration Steps",
-  description: "A discrete step in the migration process from legacy Mercury integration to the reverse-domain adapter.",
+  description: "A discrete, ordered step in the Mercury adapter migration workflow tracked via docs/migration.md.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -162,10 +190,13 @@ export const objMigrationStep = defineObject({
     stepDescription: str(),
     isCompleted: bool(),
     completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -175,107 +206,83 @@ export const objSecretPolicy = defineObject({
   apiName: "SecretPolicy",
   displayName: "Secret Policy",
   pluralDisplayName: "Secret Policys",
-  description: "A policy defining which categories of secrets and credentials are prohibited from this repository.",
+  description: "A policy artifact governing the prohibition of browser credentials, Stripe keys, Mercury credentials, account/routing numbers, statements, or identity documents in this repository.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     policyName: str(),
-    prohibitedCategories: str(),
-    isEnforced: bool(),
     violationCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    enforcementEnabled: bool(),
+    lastResetAt: ts(),
+    policyDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGovernsBoundary = defineLink({
-  apiName: "governsBoundary",
+export const objIntegrationGuide = defineObject({
+  apiName: "IntegrationGuide",
+  displayName: "Integration Guide",
+  pluralDisplayName: "Integration Guides",
+  description: "A secret-free integration guidance artifact published for downstream consumers of the Mercury adapter.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    guideVersion: str(),
+    isPublished: bool(),
+    publishedAt: ts(),
+    targetAudience: str(),
+    contentDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkMercuryContractHasSecurityBoundary = defineLink({
+  apiName: "mercuryContractHasSecurityBoundary",
   one: {
     object: objMercuryContract,
     metadata: {
-      apiName: "governingContracts",
-      displayName: "governingContracts",
-      pluralDisplayName: "governingContracts",
+      apiName: "securityBoundaries",
+      displayName: "securityBoundaries",
+      pluralDisplayName: "securityBoundaries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSecurityBoundary,
     metadata: {
-      apiName: "governedBoundaries",
-      displayName: "governedBoundaries",
-      pluralDisplayName: "governedBoundaries",
+      apiName: "governingContract",
+      displayName: "governingContract",
+      pluralDisplayName: "governingContract",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReferencesGuide = defineLink({
-  apiName: "referencesGuide",
+export const linkSecurityBoundaryEnforcesSecretPolicy = defineLink({
+  apiName: "securityBoundaryEnforcesSecretPolicy",
   one: {
     object: objSecurityBoundary,
-    metadata: {
-      apiName: "referencingBoundaries",
-      displayName: "referencingBoundaries",
-      pluralDisplayName: "referencingBoundaries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objIntegrationGuide,
-    metadata: {
-      apiName: "referencedGuides",
-      displayName: "referencedGuides",
-      pluralDisplayName: "referencedGuides",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTracksMigration = defineLink({
-  apiName: "tracksMigration",
-  one: {
-    object: objIntegrationGuide,
-    metadata: {
-      apiName: "trackingGuides",
-      displayName: "trackingGuides",
-      pluralDisplayName: "trackingGuides",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMigrationStep,
-    metadata: {
-      apiName: "migrationSteps",
-      displayName: "migrationSteps",
-      pluralDisplayName: "migrationSteps",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkEnforcesPolicy = defineLink({
-  apiName: "enforcesPolicy",
-  one: {
-    object: objSecurityBoundary,
-    metadata: {
-      apiName: "enforcingBoundaries",
-      displayName: "enforcingBoundaries",
-      pluralDisplayName: "enforcingBoundaries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSecretPolicy,
     metadata: {
       apiName: "enforcedPolicies",
       displayName: "enforcedPolicies",
@@ -283,20 +290,144 @@ export const linkEnforcesPolicy = defineLink({
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objSecretPolicy,
+    metadata: {
+      apiName: "enforcingBoundary",
+      displayName: "enforcingBoundary",
+      pluralDisplayName: "enforcingBoundary",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkMigrationStepReferencesContract = defineLink({
+  apiName: "migrationStepReferencesContract",
+  one: {
+    object: objMigrationStep,
+    metadata: {
+      apiName: "referencedContracts",
+      displayName: "referencedContracts",
+      pluralDisplayName: "referencedContracts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMercuryContract,
+    metadata: {
+      apiName: "referencingStep",
+      displayName: "referencingStep",
+      pluralDisplayName: "referencingStep",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkMigrationStepProducesIntegrationGuide = defineLink({
+  apiName: "migrationStepProducesIntegrationGuide",
+  one: {
+    object: objMigrationStep,
+    metadata: {
+      apiName: "producedGuides",
+      displayName: "producedGuides",
+      pluralDisplayName: "producedGuides",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIntegrationGuide,
+    metadata: {
+      apiName: "producingStep",
+      displayName: "producingStep",
+      pluralDisplayName: "producingStep",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSecretPolicyViolatedByBoundary = defineLink({
+  apiName: "secretPolicyViolatedByBoundary",
+  one: {
+    object: objSecretPolicy,
+    metadata: {
+      apiName: "violatingBoundaries",
+      displayName: "violatingBoundaries",
+      pluralDisplayName: "violatingBoundaries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSecurityBoundary,
+    metadata: {
+      apiName: "violatedPolicy",
+      displayName: "violatedPolicy",
+      pluralDisplayName: "violatedPolicy",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "mercuryAdapterToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "mercuryAdapterGovernedRecords",
+      displayName: "mercuryAdapterGovernedRecords",
+      pluralDisplayName: "mercuryAdapterGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMercuryContract,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "mercuryAdapterToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "mercuryAdapterDomainItems",
+      displayName: "mercuryAdapterDomainItems",
+      pluralDisplayName: "mercuryAdapterDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMercuryContract,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionReviewMercuryContract = defineCreateObjectAction({
   objectType: objMercuryContract,
   apiName: "review-mercury-contract",
   displayName: "Review Mercury Contract",
-  description: "Updates the lastReviewedAt timestamp and re-validates the contract against current security boundaries.",
+  description: "Initiates or completes a formal review of a Mercury contract artifact, updating review status and approval state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     contractVersion: reqStr(),
-    boundaryScope: reqStr(),
-    isActive: reqBool(),
+    reviewStatus: reqStr(),
+    reviewedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -309,51 +440,13 @@ export const actionEscalateBoundaryViolation = defineCreateObjectAction({
   objectType: objSecurityBoundary,
   apiName: "escalate-boundary-violation",
   displayName: "Escalate Boundary Violation",
-  description: "Increments the enforcement level and logs a violation event for the specified security boundary.",
+  description: "Records and escalates a security boundary violation, incrementing the violation count and timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     boundaryName: reqStr(),
-    enforcementLevel: reqStr(),
-    forbiddenPatterns: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCompleteMigrationStep = defineCreateObjectAction({
-  objectType: objMigrationStep,
-  apiName: "complete-migration-step",
-  displayName: "Complete Migration Step",
-  description: "Marks a migration step as completed and records the completion timestamp.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    stepOrder: reqInt(),
-    stepDescription: reqStr(),
-    isCompleted: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResetSecretPolicyCount = defineCreateObjectAction({
-  objectType: objSecretPolicy,
-  apiName: "reset-secret-policy-count",
-  displayName: "Reset Secret Policy Violation Count",
-  description: "Resets the violationCount to zero after a remediation cycle has been verified.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    policyName: reqStr(),
-    prohibitedCategories: reqStr(),
-    isEnforced: reqBool(),
+    violationCount: reqInt(),
+    lastEscalatedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -366,13 +459,51 @@ export const actionPublishIntegrationGuide = defineCreateObjectAction({
   objectType: objIntegrationGuide,
   apiName: "publish-integration-guide",
   displayName: "Publish Integration Guide",
-  description: "Sets the publishedAt timestamp and activates the integration guide for downstream consumers.",
+  description: "Marks an integration guide as published, recording the publication timestamp and making it available to downstream consumers.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    guideTitle: reqStr(),
-    targetRepository: reqStr(),
-    wordCount: reqInt(),
+    guideVersion: reqStr(),
+    isPublished: reqBool(),
+    publishedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionResetSecretPolicyCount = defineCreateObjectAction({
+  objectType: objSecretPolicy,
+  apiName: "reset-secret-policy-count",
+  displayName: "Reset Secret Policy Count",
+  description: "Resets the violation count on a secret policy after remediation has been verified.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    policyName: reqStr(),
+    violationCount: reqInt(),
+    enforcementEnabled: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteMigrationStep = defineCreateObjectAction({
+  objectType: objMigrationStep,
+  apiName: "complete-migration-step",
+  displayName: "Complete Migration Step",
+  description: "Marks a migration step as completed, recording the completion timestamp and advancing the migration workflow.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    stepOrder: reqInt(),
+    stepDescription: reqStr(),
+    isCompleted: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

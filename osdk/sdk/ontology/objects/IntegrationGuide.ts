@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SecurityBoundary } from './SecurityBoundary.js';
 import type { MigrationStep } from './MigrationStep.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +17,39 @@ import type {
 
 export namespace IntegrationGuide {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guideTitle'
+    | 'guideVersion'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'publishedAt'
-    | 'targetRepository'
+    | 'repositoryAnchorId'
+    | 'targetAudience'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wordCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly referencedGuides: $SingleLinkAccessor<SecurityBoundary>;
-    readonly trackingGuides: MigrationStep.ObjectSet;
+    readonly producingStep: $SingleLinkAccessor<MigrationStep>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +83,21 @@ export namespace IntegrationGuide {
     /**
      *   property status: active
      *
-     *   display name: 'GuideTitle'
+     *   display name: 'GuideVersion'
      */
-    readonly guideTitle: $PropType['string'] | undefined;
+    readonly guideVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsPublished'
+     */
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,9 +107,15 @@ export namespace IntegrationGuide {
     /**
      *   property status: active
      *
-     *   display name: 'TargetRepository'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetRepository: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetAudience'
+     */
+    readonly targetAudience: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +128,6 @@ export namespace IntegrationGuide {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WordCount'
-     */
-    readonly wordCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +158,7 @@ export interface IntegrationGuide extends $ObjectTypeDefinition {
     strictProps: IntegrationGuide.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IntegrationGuide';
-    description: 'A secret-free integration guidance document for provider-neutral monetary-intermediation workflows.';
+    description: 'A secret-free integration guidance artifact published for downstream consumers of the Mercury adapter.';
     displayName: 'Integration Guide';
     icon: {
       type: 'blueprint';
@@ -141,19 +167,30 @@ export interface IntegrationGuide extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedGuides: $ObjectMetadata.Link<SecurityBoundary, false>;
-      trackingGuides: $ObjectMetadata.Link<MigrationStep, true>;
+      producingStep: $ObjectMetadata.Link<MigrationStep, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +224,21 @@ export interface IntegrationGuide extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuideTitle'
+       *   display name: 'GuideVersion'
        */
-      guideTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      guideVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsPublished'
+       */
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +248,15 @@ export interface IntegrationGuide extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetRepository'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetRepository: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetAudience'
+       */
+      targetAudience: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +269,6 @@ export interface IntegrationGuide extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WordCount'
-       */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.IntegrationGuide';
     status: 'ACTIVE';
